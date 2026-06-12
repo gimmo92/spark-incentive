@@ -1,0 +1,85 @@
+---
+/** Mini-mockup: ciclo di chiusura con validazione, approvazione ed export payroll. */
+const steps = [
+  { label: 'Ricalcolo automatico', meta: '86 agenti · 1.240 contratti', stato: 'done' },
+  { label: 'Verifica anomalie', meta: '3 scostamenti risolti', stato: 'done' },
+  { label: 'Approvazione direzione', meta: 'L. Mancini · oggi 09:12', stato: 'done' },
+  { label: 'Export payroll', meta: 'File pronto per Zucchetti', stato: 'current' },
+];
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-ink-200 bg-white text-left shadow-mockup"
+  role="img"
+  aria-label="Schermata del ciclo di chiusura Spark: passaggi di validazione, approvazione ed export per il payroll con stato di avanzamento"
+>
+  <div class="flex items-center justify-between border-b border-ink-100 bg-ink-50 px-4 py-3">
+    <p class="text-xs font-bold text-ink-900">Chiusura ciclo · Giugno 2026</p>
+    <span class="rounded-full bg-state-warnbg px-2.5 py-1 text-[10px] font-semibold text-state-warn"
+      >In corso</span
+    >
+  </div>
+  <div class="p-4 sm:p-5">
+    <ol class="relative space-y-5" role="list">
+      {
+        steps.map((step, i) => (
+          <li class="relative flex gap-3.5">
+            {i < steps.length - 1 && (
+              <span
+                class="absolute left-[13px] top-7 h-full w-px bg-ink-200"
+                aria-hidden="true"
+              />
+            )}
+            <span
+              class:list={[
+                'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold',
+                step.stato === 'done'
+                  ? 'bg-state-okbg text-state-ok ring-1 ring-state-ok/30'
+                  : 'bg-primary-600 text-white',
+              ]}
+              aria-hidden="true"
+            >
+              {step.stato === 'done' ? (
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+              ) : (
+                i + 1
+              )}
+            </span>
+            <div class="pt-0.5">
+              <p class="text-xs font-semibold text-ink-900">{step.label}</p>
+              <p class="text-[10px] text-ink-400">{step.meta}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-6 rounded-xl border border-ink-200 bg-ink-50/60 p-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-lg bg-white ring-1 ring-ink-200"
+            aria-hidden="true"
+          >
+            <svg class="h-4 w-4 text-state-ok" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12h6m-6 4h6M7 3h7l5 5v13H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"
+              />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold text-ink-900">provvigioni_giugno.xlsx</p>
+            <p class="text-[10px] text-ink-400">€ 142.380 · 86 cedolini</p>
+          </div>
+        </div>
+        <span class="rounded-lg bg-ink-900 px-3 py-1.5 text-[10px] font-semibold text-white"
+          >Scarica</span
+        >
+      </div>
+    </div>
+  </div>
+</div>

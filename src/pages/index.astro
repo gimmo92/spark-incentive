@@ -1,0 +1,279 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import LogoBar from '../components/LogoBar.astro';
+import FeatureSection from '../components/FeatureSection.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import DashboardMockup from '../components/mockups/DashboardMockup.astro';
+import CalcEngineMockup from '../components/mockups/CalcEngineMockup.astro';
+import AgentViewMockup from '../components/mockups/AgentViewMockup.astro';
+import ApprovalMockup from '../components/mockups/ApprovalMockup.astro';
+
+const problemi = [
+  {
+    titolo: 'Il foglio Excel che nessuno osa toccare',
+    testo:
+      'Formule che si rompono al primo copia-incolla, versioni che si moltiplicano, un solo collega che "sa come funziona". Ogni mese è una roulette.',
+    icona: 'M9 17v-2a4 4 0 0 1 4-4h6m0 0-3-3m3 3-3 3M3 7v10a2 2 0 0 0 2 2h6',
+  },
+  {
+    titolo: 'Agenti che contestano i conteggi',
+    testo:
+      'Telefonate, email, riconciliazioni a mano. Quando l\'agente non capisce come nasce la sua provvigione, smette di fidarsi — e di vendere.',
+    icona:
+      'M8 10h8m-8 4h4m-9 6V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-5 5z',
+  },
+  {
+    titolo: 'Storni e clawback gestiti a mano',
+    testo:
+      'Recessi, mancati incassi, riprese su provvigioni già pagate: rincorrere ogni storno a mano significa errori, ritardi e margini che evaporano.',
+    icona: 'M16 15v-1a4 4 0 0 0-4-4H8m0 0 3 3m-3-3 3-3m10 13V6a2 2 0 0 0-2-2H5',
+  },
+];
+
+const steps = [
+  {
+    titolo: 'Importa i dati',
+    testo:
+      'Carica contratti, incassi e anagrafica agenti da CSV, Excel o direttamente dal tuo gestionale via API. Spark normalizza tutto in automatico.',
+  },
+  {
+    titolo: 'Configura il piano',
+    testo:
+      'Costruisci il piano provvigionale con regole visuali: aliquote, soglie, gare, acceleratori, storni. Senza scrivere una riga di codice.',
+  },
+  {
+    titolo: 'Approva e paga',
+    testo:
+      'Valida i conteggi, raccogli le approvazioni e genera l\'export per payroll e amministrazione. Il ciclo si chiude in ore, non in settimane.',
+  },
+];
+
+const numeri = [
+  { valore: '−90%', label: 'tempo di calcolo a fine mese' },
+  { valore: '0', label: 'errori di conteggio sui cicli chiusi' },
+  { valore: '2 settimane', label: 'per andare in produzione' },
+  { valore: '100%', label: 'tracciabilità di ogni euro maturato' },
+];
+
+const faqItems = [
+  {
+    q: 'Si integra con il nostro gestionale?',
+    a: 'Sì. Spark importa dati da CSV ed Excel e si collega via API ai principali CRM e gestionali italiani (incluse soluzioni Zucchetti e TeamSystem). In fase di setup mappiamo insieme i tracciati: se oggi riesci a esportare un file, riesci a usare Spark.',
+  },
+  {
+    q: 'Dove sono ospitati i dati? Sono al sicuro?',
+    a: 'I dati risiedono su data center in Unione Europea, cifrati in transito e a riposo. Accessi con ruoli e permessi granulari, log di audit completo e conformità GDPR. Ogni agente vede solo i propri dati.',
+  },
+  {
+    q: 'Quanto tempo serve per attivare la piattaforma?',
+    a: 'Il setup tipico richiede 2 settimane: una per importare storico e anagrafiche, una per configurare e validare il piano provvigionale in parallelo al tuo Excel attuale. Dal terzo ciclo vai in autonomia.',
+  },
+  {
+    q: 'Come gestite storni e clawback?',
+    a: 'Sono regole di prima classe del motore di calcolo, non un foglio a parte: definisci finestre temporali, percentuali di ripresa e condizioni (recesso, mancato incasso, annullo) e Spark applica gli storni in automatico sul maturato dei cicli successivi, con evidenza per ogni agente.',
+  },
+  {
+    q: 'Quanto costa?',
+    a: 'Il prezzo dipende dal numero di agenti in rete e dalla complessità dei piani: si parte da 490 € al mese. Trovi i dettagli nella pagina prezzi, ma il modo più rapido per avere un numero preciso è una demo di 30 minuti.',
+  },
+  {
+    q: 'Gli agenti devono installare qualcosa?',
+    a: 'No. Ogni agente accede al proprio portale dal browser, anche da smartphone, e vede maturato, movimenti e storni in tempo reale. Nessuna installazione, nessuna formazione complicata.',
+  },
+];
+---
+
+<BaseLayout
+  title="Spark — Software per il calcolo delle provvigioni della rete vendita"
+  description="Spark automatizza calcolo provvigioni, bonus, storni e clawback per reti agenti, dealer e distribuzione. Senza Excel, senza errori, senza discussioni. Richiedi una demo."
+  path="/"
+>
+  <!-- 2. Hero -->
+  <Hero
+    eyebrow="La piattaforma italiana per le provvigioni"
+    title="Le provvigioni della tua rete vendita. Senza Excel, senza errori, senza discussioni."
+    subtitle="Spark calcola provvigioni, bonus, storni e clawback in automatico — e ogni agente vede esattamente come nasce il suo maturato."
+    secondaryCta={{ href: '/prodotto', label: 'Guarda come funziona' }}
+  >
+    <div class="mx-auto mt-16 max-w-5xl" data-reveal>
+      <DashboardMockup />
+    </div>
+  </Hero>
+
+  <!-- 3. Logo bar -->
+  <LogoBar />
+
+  <!-- 4. Sezione problema -->
+  <section class="py-20 sm:py-24" aria-labelledby="problema-title">
+    <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-semibold uppercase tracking-wide text-primary-600">Il problema</p>
+        <h2 id="problema-title" class="mt-3 text-display-sm font-bold text-ink-900">
+          Se le provvigioni vivono in Excel, ogni fine mese è un rischio
+        </h2>
+        <p class="mt-4 text-lg text-ink-600">
+          Lo sappiamo perché ci siamo passati: più la rete cresce, più il calcolo manuale diventa
+          ingestibile.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        {
+          problemi.map((p) => (
+            <article
+              class="rounded-3xl border border-ink-200 bg-white p-8 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover"
+              data-reveal
+            >
+              <span
+                class="flex h-12 w-12 items-center justify-center rounded-2xl bg-state-badbg"
+                aria-hidden="true"
+              >
+                <svg
+                  class="h-6 w-6 text-state-bad"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d={p.icona} />
+                </svg>
+              </span>
+              <h3 class="mt-5 text-lg font-semibold text-ink-900">{p.titolo}</h3>
+              <p class="mt-3 leading-relaxed text-ink-600">{p.testo}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Feature alternate -->
+  <div class="border-t border-ink-100 bg-ink-50/40">
+    <FeatureSection
+      eyebrow="Motore di calcolo"
+      title="Qualsiasi piano provvigionale, configurato senza codice"
+      description="Cascate, soglie, acceleratori, gare, rappel, storni e clawback: il motore di Spark gestisce le logiche più contorte che oggi tieni in piedi a colpi di CERCA.VERT. Cambi una regola, ricalcoli tutto in secondi."
+      bullets={[
+        'Regole visuali a condizioni: se-allora, soglie, moltiplicatori',
+        'Storni e clawback automatici con finestre temporali configurabili',
+        'Simulazione del piano prima della pubblicazione, su dati reali',
+      ]}
+      link={{ href: '/prodotto', label: 'Scopri il motore di calcolo' }}
+    >
+      <CalcEngineMockup />
+    </FeatureSection>
+
+    <FeatureSection
+      eyebrow="Trasparenza per gli agenti"
+      title="Ogni agente vede il suo maturato. In tempo reale."
+      description="Basta telefonate a fine mese. Ogni agente ha il suo portale con maturato aggiornato, avanzamento verso il target e l'impatto di ogni singolo contratto sulla provvigione. Le contestazioni spariscono perché non c'è più niente da contestare."
+      bullets={[
+        'Portale agente accessibile da browser e smartphone',
+        'Dettaglio per contratto: quanto, quando e perché',
+        'Notifiche su storni e variazioni del maturato',
+      ]}
+      reverse
+      link={{ href: '/prodotto', label: 'Scopri il portale agente' }}
+    >
+      <AgentViewMockup />
+    </FeatureSection>
+
+    <FeatureSection
+      eyebrow="Chiusura del ciclo"
+      title="Da calcolo a payroll in ore, non in settimane"
+      description="Validazione delle anomalie, approvazione della direzione, export pronto per payroll e amministrazione: Spark orchestra tutto il ciclo di chiusura con un flusso tracciato. Chi ha approvato cosa, e quando, è sempre scritto."
+      bullets={[
+        'Flusso di approvazione multi-livello con audit trail',
+        'Export per Zucchetti, TeamSystem e tracciati personalizzati',
+        'Storico completo dei cicli chiusi, sempre consultabile',
+      ]}
+      link={{ href: '/prodotto', label: 'Scopri il ciclo di chiusura' }}
+    >
+      <ApprovalMockup />
+    </FeatureSection>
+  </div>
+
+  <!-- 6. Come funziona -->
+  <section class="py-20 sm:py-24" aria-labelledby="come-funziona-title">
+    <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-semibold uppercase tracking-wide text-primary-600">
+          Come funziona
+        </p>
+        <h2 id="come-funziona-title" class="mt-3 text-display-sm font-bold text-ink-900">
+          Operativi in tre passaggi
+        </h2>
+      </div>
+      <ol class="mt-14 grid gap-6 md:grid-cols-3" role="list">
+        {
+          steps.map((step, i) => (
+            <li
+              class="relative rounded-3xl border border-ink-200 bg-white p-8 shadow-card"
+              data-reveal
+            >
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-base font-bold text-white"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <h3 class="mt-5 text-lg font-semibold text-ink-900">{step.titolo}</h3>
+              <p class="mt-3 leading-relaxed text-ink-600">{step.testo}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. Numeri / proof -->
+  <section class="border-y border-ink-100 bg-ink-50/60 py-16 sm:py-20" aria-label="Risultati">
+    <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-10 text-center lg:grid-cols-4">
+        {
+          numeri.map((n) => (
+            <div data-reveal>
+              <dt class="order-2 mt-2 block text-sm font-medium text-ink-500">{n.label}</dt>
+              <dd class="order-1 text-4xl font-bold tracking-tight text-ink-900 sm:text-5xl">
+                {n.valore}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- 8. Testimonial -->
+  <section class="py-20 sm:py-24" aria-labelledby="testimonial-title">
+    <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+      <h2 id="testimonial-title" class="text-center text-display-sm font-bold text-ink-900" data-reveal>
+        Chi l'ha provato non torna a Excel
+      </h2>
+      <div class="mx-auto mt-12 grid max-w-4xl gap-6 md:grid-cols-2" data-reveal>
+        <TestimonialCard
+          quote="Prima la chiusura mensile erano quattro giorni di Excel e una settimana di telefonate dagli agenti. Ora il ciclo si chiude in mezza giornata e le contestazioni sono praticamente sparite."
+          name="Laura Mancini"
+          role="HR Director"
+          company="Rete agenti assicurativa, 120 agenti"
+        />
+        <TestimonialCard
+          quote="Con tre livelli — masterdealer, dealer, punto vendita — e i canvass che cambiano ogni mese, eravamo al limite. Spark ricalcola tutto in automatico, storni compresi. Non torneremmo indietro."
+          name="Stefano Barbieri"
+          role="Direttore commerciale"
+          company="Masterdealer telco, 240 punti vendita"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <div class="border-t border-ink-100 bg-ink-50/40">
+    <FAQ items={faqItems} />
+  </div>
+
+  <!-- 10. CTA finale -->
+  <CTASection />
+</BaseLayout>

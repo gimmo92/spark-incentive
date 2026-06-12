@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const motivi = [
+  'Demo di 30 minuti sui tuoi dati, non su slide',
+  'Replichiamo in diretta una parte del tuo piano provvigionale',
+  'Preventivo preciso entro 24 ore dalla call',
+];
+---
+
+<BaseLayout
+  title="Richiedi una demo — Spark, software calcolo provvigioni"
+  description="Prenota una demo gratuita di 30 minuti: ti mostriamo come Spark calcola le provvigioni della tua rete vendita, storni e bonus compresi. Senza impegno."
+  path="/richiedi-demo"
+>
+  <section class="relative overflow-hidden py-16 sm:py-24">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] bg-gradient-to-b from-primary-50/80 via-white to-white"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto grid max-w-container gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+      <!-- Colonna sinistra -->
+      <div data-reveal>
+        <p class="text-sm font-semibold uppercase tracking-wide text-primary-600">
+          Richiedi una demo
+        </p>
+        <h1 class="mt-3 text-balance text-4xl font-bold tracking-tight text-ink-900 sm:text-display-sm lg:text-display">
+          Vediamo insieme come Spark calcola le tue provvigioni
+        </h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Compila il form e ti ricontattiamo entro un giorno lavorativo per fissare la call. Niente
+          follow-up insistenti, promesso.
+        </p>
+        <ul class="mt-8 space-y-4" role="list">
+          {
+            motivi.map((motivo) => (
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary-600"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+                </svg>
+                <span class="text-base text-ink-700">{motivo}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <figure class="mt-10 rounded-3xl border border-ink-200 bg-white p-6 shadow-card">
+          <blockquote class="text-base leading-relaxed text-ink-700">
+            “Nella demo hanno replicato il nostro rappel in venti minuti. Lì ho capito che non era
+            il solito software da adattare.”
+          </blockquote>
+          <figcaption class="mt-4 flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-700"
+              aria-hidden="true">LM</span
+            >
+            <div>
+              <p class="text-sm font-semibold text-ink-900">Laura Mancini</p>
+              <p class="text-xs text-ink-500">HR Director · Rete agenti assicurativa</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Form -->
+      <div data-reveal>
+        <form
+          id="demo-form"
+          class="rounded-3xl border border-ink-200 bg-white p-8 shadow-card"
+          novalidate
+        >
+          <div class="space-y-5">
+            <div>
+              <label for="nome" class="block text-sm font-semibold text-ink-900">Nome e cognome</label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                required
+                autocomplete="name"
+                placeholder="Maria Rossi"
+                class="mt-1.5 w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+              />
+              <p class="mt-1.5 hidden text-xs font-medium text-state-bad" data-error>
+                Inserisci il tuo nome.
+              </p>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-semibold text-ink-900">Email aziendale</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="maria.rossi@azienda.it"
+                class="mt-1.5 w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+              />
+              <p class="mt-1.5 hidden text-xs font-medium text-state-bad" data-error>
+                Inserisci un indirizzo email valido.
+              </p>
+            </div>
+            <div>
+              <label for="azienda" class="block text-sm font-semibold text-ink-900">Azienda</label>
+              <input
+                type="text"
+                id="azienda"
+                name="azienda"
+                required
+                autocomplete="organization"
+                placeholder="Azienda S.r.l."
+                class="mt-1.5 w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+              />
+              <p class="mt-1.5 hidden text-xs font-medium text-state-bad" data-error>
+                Inserisci il nome dell'azienda.
+              </p>
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="agenti" class="block text-sm font-semibold text-ink-900"
+                  >Agenti in rete</label
+                >
+                <select
+                  id="agenti"
+                  name="agenti"
+                  required
+                  class="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                >
+                  <option value="">Seleziona…</option>
+                  <option value="1-20">1 – 20</option>
+                  <option value="21-50">21 – 50</option>
+                  <option value="51-150">51 – 150</option>
+                  <option value="151-500">151 – 500</option>
+                  <option value="500+">Oltre 500</option>
+                </select>
+                <p class="mt-1.5 hidden text-xs font-medium text-state-bad" data-error>
+                  Seleziona una fascia.
+                </p>
+              </div>
+              <div>
+                <label for="settore" class="block text-sm font-semibold text-ink-900">Settore</label>
+                <select
+                  id="settore"
+                  name="settore"
+                  required
+                  class="mt-1.5 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+                >
+                  <option value="">Seleziona…</option>
+                  <option value="assicurazioni">Assicurazioni</option>
+                  <option value="telco">Telco / Dealer</option>
+                  <option value="energia">Energia / Utility</option>
+                  <option value="distribuzione">Distribuzione / Agenti di commercio</option>
+                  <option value="finanza">Servizi finanziari</option>
+                  <option value="altro">Altro</option>
+                </select>
+                <p class="mt-1.5 hidden text-xs font-medium text-state-bad" data-error>
+                  Seleziona un settore.
+                </p>
+              </div>
+            </div>
+            <div>
+              <label for="messaggio" class="block text-sm font-semibold text-ink-900">
+                Messaggio <span class="font-normal text-ink-400">(opzionale)</span>
+              </label>
+              <textarea
+                id="messaggio"
+                name="messaggio"
+                rows="4"
+                placeholder="Raccontaci come calcolate le provvigioni oggi…"
+                class="mt-1.5 w-full rounded-xl border border-ink-200 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20"
+              ></textarea>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-primary-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary-600/20 transition hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Richiedi la demo
+          </button>
+          <p class="mt-2 hidden text-center text-xs font-medium text-state-bad" data-form-error>
+            Qualcosa è andato storto. Riprova tra qualche istante.
+          </p>
+          <p class="mt-4 text-center text-xs text-ink-400">
+            Inviando accetti la nostra
+            <a href="/privacy" class="underline hover:text-ink-600">privacy policy</a>. Nessuno
+            spam, mai.
+          </p>
+        </form>
+
+        <!-- Stato di conferma -->
+        <div
+          id="demo-success"
+          class="hidden rounded-3xl border border-ink-200 bg-white p-10 text-center shadow-card"
+        >
+          <span
+            class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-state-okbg"
+            aria-hidden="true"
+          >
+            <svg
+              class="h-7 w-7 text-state-ok"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"></path>
+            </svg>
+          </span>
+          <h2 class="mt-5 text-2xl font-bold text-ink-900">Richiesta ricevuta!</h2>
+          <p class="mt-3 text-base leading-relaxed text-ink-600">
+            Ti scriviamo entro un giorno lavorativo per fissare la demo. Se preferisci fare prima,
+            scegli direttamente uno slot in agenda.
+          </p>
+          <a
+            href="https://calendly.com/spark-demo/30min"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex items-center justify-center rounded-xl bg-primary-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-primary-700"
+            >Prenota subito su Calendly</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('demo-form') as HTMLFormElement | null;
+  const success = document.getElementById('demo-success');
+  const formError = form?.querySelector<HTMLElement>('[data-form-error]');
+
+  const showFieldError = (field: HTMLElement, show: boolean) => {
+    const wrapper = field.closest('div');
+    const error = wrapper?.querySelector<HTMLElement>('[data-error]');
+    error?.classList.toggle('hidden', !show);
+    field.classList.toggle('border-state-bad', show);
+  };
+
+  const validate = (): boolean => {
+    if (!form) return false;
+    let valid = true;
+    const required = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]');
+    required.forEach((field) => {
+      let fieldValid = field.value.trim().length > 0;
+      if (fieldValid && field.type === 'email') {
+        fieldValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(field.value.trim());
+      }
+      showFieldError(field, !fieldValid);
+      if (!fieldValid) valid = false;
+    });
+    return valid;
+  };
+
+  form?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]').forEach((field) => {
+    field.addEventListener('input', () => showFieldError(field, false));
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formError?.classList.add('hidden');
+    if (!validate()) return;
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Invio in corso…';
+    }
+
+    try {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(`Errore ${res.status}`);
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+      success?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {
+      formError?.classList.remove('hidden');
+      if (button) {
+        button.disabled = false;
+        button.textContent = 'Richiedi la demo';
+      }
+    }
+  });
+</script>

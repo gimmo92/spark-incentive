@@ -1,0 +1,83 @@
+---
+/** Mini-mockup: configuratore del piano provvigionale (motore di calcolo). */
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-ink-200 bg-white text-left shadow-mockup"
+  role="img"
+  aria-label="Schermata del configuratore piani Spark: regole a cascata con soglie, acceleratori e clawback configurabili senza codice"
+>
+  <div class="flex items-center justify-between border-b border-ink-100 bg-ink-50 px-4 py-3">
+    <p class="text-xs font-bold text-ink-900">Piano · Rete Agenti 2026</p>
+    <span class="rounded-full bg-state-okbg px-2.5 py-1 text-[10px] font-semibold text-state-ok"
+      >Pubblicato</span
+    >
+  </div>
+  <div class="space-y-3 p-4 sm:p-5">
+    <!-- Regola 1 -->
+    <div class="rounded-xl border border-ink-200 p-3.5">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-semibold text-ink-900">1 · Provvigione base</p>
+        <span class="text-[10px] font-medium text-ink-400">Tutti i prodotti</span>
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="rounded-lg bg-ink-100 px-2.5 py-1.5 font-medium text-ink-700">SE venduto</span>
+        <span class="rounded-lg border border-ink-200 px-2.5 py-1.5 text-ink-600">≥ € 0</span>
+        <span class="rounded-lg bg-primary-50 px-2.5 py-1.5 font-semibold text-primary-700"
+          >ALLORA 8%</span
+        >
+      </div>
+    </div>
+    <!-- Regola 2 -->
+    <div class="rounded-xl border border-ink-200 p-3.5">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-semibold text-ink-900">2 · Soglia trimestrale</p>
+        <span class="text-[10px] font-medium text-ink-400">A cascata</span>
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="rounded-lg bg-ink-100 px-2.5 py-1.5 font-medium text-ink-700">SE venduto</span>
+        <span class="rounded-lg border border-ink-200 px-2.5 py-1.5 text-ink-600">≥ € 50.000</span>
+        <span class="rounded-lg bg-primary-50 px-2.5 py-1.5 font-semibold text-primary-700"
+          >ALLORA +2%</span
+        >
+      </div>
+    </div>
+    <!-- Regola 3 -->
+    <div class="rounded-xl border-2 border-primary-200 bg-primary-50/40 p-3.5">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-semibold text-ink-900">3 · Acceleratore over-target</p>
+        <span class="rounded-full bg-primary-100 px-2 py-0.5 text-[10px] font-semibold text-primary-700"
+          >In modifica</span
+        >
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="rounded-lg bg-ink-100 px-2.5 py-1.5 font-medium text-ink-700">SE target</span>
+        <span class="rounded-lg border border-primary-300 bg-white px-2.5 py-1.5 font-semibold text-primary-700"
+          >≥ 120%</span
+        >
+        <span class="rounded-lg bg-primary-600 px-2.5 py-1.5 font-semibold text-white"
+          >MOLTIPLICA ×1,5</span
+        >
+      </div>
+    </div>
+    <!-- Regola clawback -->
+    <div class="rounded-xl border border-ink-200 p-3.5">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-semibold text-ink-900">4 · Clawback recesso</p>
+        <span class="text-[10px] font-medium text-ink-400">Automatico</span>
+      </div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="rounded-lg bg-ink-100 px-2.5 py-1.5 font-medium text-ink-700"
+          >SE recesso entro</span
+        >
+        <span class="rounded-lg border border-ink-200 px-2.5 py-1.5 text-ink-600">12 mesi</span>
+        <span class="rounded-lg bg-state-badbg px-2.5 py-1.5 font-semibold text-state-bad"
+          >STORNA 100%</span
+        >
+      </div>
+    </div>
+    <p class="pt-1 text-center text-[11px] font-medium text-primary-600">
+      + Aggiungi regola
+    </p>
+  </div>
+</div>

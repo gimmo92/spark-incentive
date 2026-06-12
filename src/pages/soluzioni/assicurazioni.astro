@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import VerticalMockup from '../../components/mockups/VerticalMockup.astro';
+---
+
+<BaseLayout
+  title="Software provvigioni per reti agenti assicurative — Spark"
+  description="Calcolo automatico di provvigioni precontate e incassate, rappel, gare e storni per reti agenti e subagenti assicurativi. Sostituisci Excel con Spark: demo gratuita."
+  path="/soluzioni/assicurazioni"
+>
+  <SolutionTemplate
+    eyebrow="Per reti agenti assicurative"
+    heroTitle="Provvigioni assicurative sotto controllo, dal precontato all'incassato"
+    heroSubtitle="Rappel, gare, provvigioni precontate e riprese su storno: Spark gestisce le logiche provvigionali delle reti assicurative italiane, agente per agente, polizza per polizza."
+    painsTitle="I tre problemi che ogni back office assicurativo conosce"
+    pains={[
+      {
+        titolo: 'Precontato vs incassato',
+        testo:
+          'Anticipi la provvigione alla firma, poi devi riconciliarla con gli incassi reali rata per rata. In Excel significa due verità parallele che non tornano mai al primo colpo.',
+      },
+      {
+        titolo: 'Rappel e gare di periodo',
+        testo:
+          'Rappel annuali a scaglioni, gare trimestrali sulla nuova produzione, bonus su mix di ramo: ogni compagnia ha le sue regole e tu devi farle convivere nello stesso conteggio.',
+      },
+      {
+        titolo: 'Storni su polizze annullate',
+        testo:
+          'Recessi, sostituzioni e mancati pagamenti generano riprese su provvigioni già liquidate. Gestirle a mano vuol dire perderne qualcuna — e pagarla di tasca tua.',
+      },
+    ]}
+    mockupTitle="L'estratto conto provvigionale che il tuo subagente capisce da solo"
+    mockupText="Ogni intermediario vede precontato, incassato, rappel maturato e storni in un unico estratto conto sempre aggiornato. La riconciliazione con i rendiconti di compagnia la fa Spark, non il tuo back office."
+    capabilities={[
+      {
+        titolo: 'Doppio binario precontato/incassato',
+        testo:
+          'Provvigioni anticipate alla firma e consolidate all\'incasso, con riconciliazione automatica e ripresa dell\'anticipo se la rata non arriva.',
+      },
+      {
+        titolo: 'Rappel con conguaglio automatico',
+        testo:
+          'Scaglioni annuali calcolati progressivamente durante l\'anno, con accantonamento e conguaglio finale già pronti per l\'amministrazione.',
+      },
+      {
+        titolo: 'Gare e incentivi di produzione',
+        testo:
+          'Gare a classifica o a obiettivo su nuova produzione, mix di ramo o retention, con classifiche visibili agli agenti in tempo reale.',
+      },
+      {
+        titolo: 'Gerarchia agenzia → subagente',
+        testo:
+          'Le provvigioni si ripartiscono lungo la gerarchia: quota agenzia, quota subagente, override del capogruppo. Tutto configurabile.',
+      },
+      {
+        titolo: 'Import rendiconti di compagnia',
+        testo:
+          'Carichi i rendiconti provvigionali delle compagnie e Spark li abbina a polizze e intermediari, segnalando gli scostamenti.',
+      },
+      {
+        titolo: 'Conformità e audit',
+        testo:
+          'Storico completo di calcoli, regole e approvazioni per ogni ciclo: quando arriva un controllo IVASS o una contestazione, hai già la risposta.',
+      },
+    ]}
+    ctaTitle="Porta in demo il tuo piano provvigionale assicurativo."
+    ctaSubtitle="Lo replichiamo in Spark davanti a te, rappel e storni compresi. 30 minuti, senza impegno."
+  >
+    <VerticalMockup
+      titolo="Estratto conto · Ag. Esposito & Partner"
+      sottotitolo="Giugno 2026 · 14 subagenti"
+      totale="€ 23.410"
+      righe={[
+        {
+          label: 'RC Auto · Polizza n. 482910',
+          sub: 'Nuova produzione · F. Bianchi',
+          importo: '€ 96,00',
+          stato: 'Precontato',
+        },
+        {
+          label: 'Vita ramo I · Polizza n. 481204',
+          sub: 'Incasso rata 3/12 · G. Moretti',
+          importo: '€ 310,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Rappel 2026 · Acc. trimestrale',
+          sub: 'Scaglione 2 raggiunto · +1,5%',
+          importo: '€ 1.840,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'TCM · Polizza n. 479833',
+          sub: 'Recesso entro 60 gg · M. Rinaldi',
+          importo: '− € 62,00',
+          stato: 'Stornato',
+        },
+        {
+          label: 'Multirischi · Polizza n. 482411',
+          sub: 'In attesa incasso prima rata',
+          importo: '€ 184,50',
+          stato: 'In verifica',
+        },
+      ]}
+      ariaLabel="Schermata Spark per reti assicurative: estratto conto provvigionale di un'agenzia con voci precontate, incassate, rappel e storni"
+    />
+  </SolutionTemplate>
+</BaseLayout>

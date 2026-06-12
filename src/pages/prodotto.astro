@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FeatureSection from '../components/FeatureSection.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+import DashboardMockup from '../components/mockups/DashboardMockup.astro';
+import CalcEngineMockup from '../components/mockups/CalcEngineMockup.astro';
+import AgentViewMockup from '../components/mockups/AgentViewMockup.astro';
+import ApprovalMockup from '../components/mockups/ApprovalMockup.astro';
+
+const capacita = [
+  {
+    titolo: 'Import dati flessibile',
+    testo:
+      'CSV, Excel o API: Spark normalizza contratti, incassi e anagrafiche da qualsiasi fonte, con controlli di qualità automatici sui dati in ingresso.',
+  },
+  {
+    titolo: 'Gerarchie di rete',
+    testo:
+      'Multilivello nativo: area manager, capigruppo, agenti, subagenti. Le provvigioni si propagano lungo la gerarchia secondo le regole che definisci.',
+  },
+  {
+    titolo: 'Gare e rappel',
+    testo:
+      'Obiettivi di periodo, gare a classifica, rappel annuali con conguaglio: tutto calcolato in automatico sullo stesso motore delle provvigioni.',
+  },
+  {
+    titolo: 'Simulazioni di piano',
+    testo:
+      'Prima di pubblicare un nuovo piano, simulane l\'effetto sui dati reali degli ultimi mesi: vedi subito chi guadagna di più, chi di meno e quanto costa.',
+  },
+  {
+    titolo: 'Ruoli e permessi',
+    testo:
+      'Amministrazione, direzione commerciale, capi area e agenti vedono solo ciò che compete loro. Audit log completo su ogni modifica.',
+  },
+  {
+    titolo: 'Storico e audit',
+    testo:
+      'Ogni ciclo chiuso resta consultabile per sempre: numeri, regole applicate e approvazioni. Quando arriva una verifica, hai già tutto pronto.',
+  },
+];
+
+const faqItems = [
+  {
+    q: 'Serve un progetto IT per partire?',
+    a: 'No. Il setup standard parte da file CSV o Excel che già esporti dal gestionale. L\'integrazione via API si può aggiungere in un secondo momento, quando e se serve.',
+  },
+  {
+    q: 'Possiamo replicare esattamente il nostro piano attuale?',
+    a: 'Sì, è il primo passo dell\'onboarding: replichiamo il piano corrente in Spark e lo facciamo girare in parallelo al vostro Excel per uno o due cicli, finché i numeri non coincidono al centesimo.',
+  },
+  {
+    q: 'Cosa succede se cambiamo piano a metà anno?',
+    a: 'I piani in Spark sono versionati: il nuovo piano vale dalla data di decorrenza, i cicli passati restano calcolati con le regole dell\'epoca. Niente ricalcoli retroattivi indesiderati.',
+  },
+  {
+    q: 'Quanti agenti può gestire la piattaforma?',
+    a: 'Dalle reti di 20 agenti a quelle con migliaia di punti vendita su più livelli. Il ricalcolo completo di una rete da 1.000 posizioni richiede pochi minuti.',
+  },
+];
+---
+
+<BaseLayout
+  title="Prodotto — Come funziona Spark, il software per le provvigioni"
+  description="Motore di calcolo provvigioni configurabile senza codice, portale agente in tempo reale, ciclo di approvazione ed export payroll. Scopri tutte le funzionalità di Spark."
+  path="/prodotto"
+>
+  <Hero
+    eyebrow="Prodotto"
+    title="Tutto il ciclo provvigionale, in una piattaforma sola"
+    subtitle="Dall'import dei contratti all'export per il payroll: Spark sostituisce il foglio Excel, le email di contestazione e i conteggi a mano."
+    secondaryCta={{ href: '/prezzi', label: 'Vedi i prezzi' }}
+  >
+    <div class="mx-auto mt-16 max-w-5xl" data-reveal>
+      <DashboardMockup />
+    </div>
+  </Hero>
+
+  <div class="mt-8 border-t border-ink-100 bg-ink-50/40">
+    <FeatureSection
+      eyebrow="Motore di calcolo"
+      title="Regole visuali, non formule fragili"
+      description="Il piano provvigionale si costruisce con blocchi condizionali leggibili da chiunque: aliquote base, soglie a scaglioni, acceleratori over-target, storni e clawback con finestre temporali. Quando cambia il piano, cambi la regola e ricalcoli: niente formule da rincorrere su dodici fogli."
+      bullets={[
+        'Cascate e scaglioni con effetto retroattivo o marginale',
+        'Acceleratori e moltiplicatori legati al raggiungimento target',
+        'Clawback automatici su recesso, annullo e mancato incasso',
+        'Versionamento dei piani con date di decorrenza',
+      ]}
+    >
+      <CalcEngineMockup />
+    </FeatureSection>
+
+    <FeatureSection
+      eyebrow="Portale agente"
+      title="La fine delle contestazioni a fine mese"
+      description="Ogni agente accede dal browser al proprio estratto conto provvigionale: maturato in tempo reale, avanzamento verso target e acceleratori, dettaglio contratto per contratto. La fiducia della rete si costruisce con la trasparenza, non con le rassicurazioni."
+      bullets={[
+        'Maturato aggiornato a ogni import di dati',
+        'Ogni movimento spiegato: contratto, regola applicata, importo',
+        'Storni visibili con motivazione e riferimento al contratto',
+      ]}
+      reverse
+    >
+      <AgentViewMockup />
+    </FeatureSection>
+
+    <FeatureSection
+      eyebrow="Chiusura e payroll"
+      title="Un flusso di chiusura tracciato, dall'anomalia al cedolino"
+      description="Spark evidenzia gli scostamenti sospetti prima dell'approvazione, raccoglie il via libera di chi deve firmarlo e genera i file per payroll e amministrazione nel tracciato che ti serve. Tutto con audit trail completo."
+      bullets={[
+        'Controlli automatici di coerenza sui conteggi',
+        'Approvazioni multi-livello con storico firme',
+        'Export per Zucchetti, TeamSystem, SAP e tracciati custom',
+      ]}
+    >
+      <ApprovalMockup />
+    </FeatureSection>
+  </div>
+
+  <!-- Griglia capacità -->
+  <section class="py-20 sm:py-24" aria-labelledby="capacita-title">
+    <div class="mx-auto max-w-container px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p class="text-sm font-semibold uppercase tracking-wide text-primary-600">
+          E non finisce qui
+        </p>
+        <h2 id="capacita-title" class="mt-3 text-display-sm font-bold text-ink-900">
+          Costruito per le reti di vendita vere
+        </h2>
+        <p class="mt-4 text-lg text-ink-600">
+          Quelle con gerarchie, gare, rappel, eccezioni e piani che cambiano ogni anno.
+        </p>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          capacita.map((c) => (
+            <article
+              class="rounded-3xl border border-ink-200 bg-white p-7 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover"
+              data-reveal
+            >
+              <h3 class="text-base font-semibold text-ink-900">{c.titolo}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-600">{c.testo}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="border-t border-ink-100 bg-ink-50/40">
+    <FAQ
+      items={faqItems}
+      title="Domande sul prodotto"
+      subtitle="Quello che chiedono direzione commerciale e IT prima di partire."
+    />
+  </div>
+
+  <CTASection
+    title="Vedi Spark sui tuoi dati, non su uno slide deck."
+    subtitle="Porta in demo il tuo piano provvigionale attuale: lo configuriamo davanti a te."
+  />
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import VerticalMockup from '../../components/mockups/VerticalMockup.astro';
+---
+
+<BaseLayout
+  title="Software provvigioni per masterdealer e dealer telco ed energia — Spark"
+  description="Canvass mensili, compensi multilivello masterdealer-dealer-punto vendita e storni per recesso calcolati in automatico. Spark sostituisce Excel nella tua rete dealer."
+  path="/soluzioni/dealer"
+>
+  <SolutionTemplate
+    eyebrow="Per masterdealer e dealer telco & energia"
+    heroTitle="Canvass, multilivello e storni: la rete dealer senza fogli Excel"
+    heroSubtitle="Spark calcola i compensi di tutta la filiera — masterdealer, dealer, punto vendita — applicando i canvass del mese e gli storni per recesso in automatico."
+    painsTitle="I tre incubi di chi gestisce una rete dealer"
+    pains={[
+      {
+        titolo: 'Canvass che cambiano ogni mese',
+        testo:
+          'Ogni mese l\'operatore pubblica un canvass nuovo: gettoni diversi per offerta, push su certe tariffe, soglie qualità. Aggiornare il foglio di calcolo è un lavoro a tempo pieno.',
+      },
+      {
+        titolo: 'Storni per recesso e ko qualità',
+        testo:
+          'Ripensamenti entro 14 giorni, mancati allacci, ko in attivazione: gli storni arrivano settimane dopo il pagamento e vanno ripresi sui compensi futuri di ogni singolo punto vendita.',
+      },
+      {
+        titolo: 'Tre livelli, tre conteggi',
+        testo:
+          'Il masterdealer prende la sua quota, il dealer la sua, il punto vendita il suo gettone. Ogni attivazione va ripartita su tre livelli con regole diverse — e tutti vogliono vedere i propri numeri.',
+      },
+    ]}
+    mockupTitle="Ogni punto vendita vede i suoi gettoni. Tu vedi tutta la filiera."
+    mockupText="Spark applica il canvass del mese a ogni attivazione, ripartisce i compensi sui tre livelli e gestisce gli storni per recesso in automatico. Il punto vendita controlla i suoi numeri dal telefono, senza chiamare il tuo back office."
+    capabilities={[
+      {
+        titolo: 'Canvass mensili versionati',
+        testo:
+          'Carichi il canvass nuovo, vale dalla data di decorrenza. Le attivazioni del mese scorso restano calcolate con le regole del mese scorso.',
+      },
+      {
+        titolo: 'Ripartizione multilivello',
+        testo:
+          'Masterdealer → dealer → punto vendita: ogni attivazione genera i compensi di tutti i livelli in un solo calcolo, con quote configurabili per rete.',
+      },
+      {
+        titolo: 'Storni automatici per recesso',
+        testo:
+          'Importi i file di storno dell\'operatore e Spark riprende i compensi sulla prima liquidazione utile, livello per livello, con evidenza per ogni punto vendita.',
+      },
+      {
+        titolo: 'Gare e push di canvass',
+        testo:
+          'Obiettivi su volumi, mix offerta o qualità con acceleratori e gettoni extra: configurabili per singola campagna senza toccare il resto del piano.',
+      },
+      {
+        titolo: 'Import tracciati operatore',
+        testo:
+          'Attivazioni, ko e storni arrivano nei formati di telco e utility: Spark li normalizza e li abbina ai punti vendita in automatico.',
+      },
+      {
+        titolo: 'Liquidazioni e fatturazione',
+        testo:
+          'A fine ciclo Spark genera i riepiloghi per la fatturazione dei dealer verso di te e i tuoi compensi verso la rete. Tutto quadra, sempre.',
+      },
+    ]}
+    ctaTitle="Il prossimo canvass, calcolalo con Spark."
+    ctaSubtitle="Portaci un canvass vero e un file attivazioni: in demo vedi i compensi di tutta la filiera calcolati in diretta."
+  >
+    <VerticalMockup
+      titolo="Compensi rete · MD Connect S.r.l."
+      sottotitolo="Canvass giugno 2026 · 240 punti vendita"
+      totale="€ 86.520"
+      totaleLabel="Compensi del ciclo"
+      righe={[
+        {
+          label: 'Fibra 1 Gbit · 38 attivazioni',
+          sub: 'PV Roma Tuscolana · gettone €45',
+          importo: '€ 1.710,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Mobile 5G · 52 attivazioni',
+          sub: 'PV Napoli Vomero · gettone €18',
+          importo: '€ 936,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Push energia luce+gas',
+          sub: 'Gara canvass · obiettivo 120% raggiunto',
+          importo: '€ 2.400,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Recessi entro 14 gg · 9 pratiche',
+          sub: 'Storno automatico su ciclo corrente',
+          importo: '− € 405,00',
+          stato: 'Stornato',
+        },
+        {
+          label: 'Fibra FWA · 12 attivazioni',
+          sub: 'In attesa esito allaccio',
+          importo: '€ 540,00',
+          stato: 'In verifica',
+        },
+      ]}
+      ariaLabel="Schermata Spark per reti dealer: compensi del ciclo con gettoni per attivazione, gare canvass e storni per recesso ripartiti sui punti vendita"
+    />
+  </SolutionTemplate>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+}
+const {
+  title = 'Le provvigioni del prossimo mese, senza Excel.',
+  subtitle = 'Mostraci come calcoli le provvigioni oggi: in 30 minuti ti facciamo vedere come le calcolerebbe Spark.',
+} = Astro.props;
+---
+
+<section class="px-4 py-20 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="cta-title">
+  <div
+    class="relative mx-auto max-w-container overflow-hidden rounded-4xl bg-ink-900 px-6 py-16 text-center sm:px-12 sm:py-20"
+    data-reveal
+  >
+    <!-- Glow decorativo -->
+    <div
+      class="pointer-events-none absolute -top-32 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-primary-600/30 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="relative">
+      <h2 id="cta-title" class="mx-auto max-w-2xl text-display-sm font-bold text-white sm:text-display">
+        {title}
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-lg text-ink-300">{subtitle}</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="/richiedi-demo"
+          class="inline-flex w-full items-center justify-center rounded-xl bg-primary-500 px-6 py-3.5 text-base font-semibold text-white shadow-lg transition hover:bg-primary-400 sm:w-auto"
+          >Richiedi una demo</a
+        >
+        <a
+          href="/prodotto"
+          class="inline-flex w-full items-center justify-center rounded-xl border border-white/20 px-6 py-3.5 text-base font-semibold text-white transition hover:bg-white/10 sm:w-auto"
+          >Scopri il prodotto</a
+        >
+      </div>
+      <p class="mt-6 text-sm text-ink-400">
+        Demo gratuita di 30 minuti · Nessuna carta richiesta · Setup in 2 settimane
+      </p>
+    </div>
+  </div>
+</section>

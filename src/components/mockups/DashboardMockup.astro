@@ -1,0 +1,239 @@
+---
+/**
+ * Mockup principale di prodotto, interamente HTML/CSS.
+ * Dashboard provvigioni con sidebar piano provvigionale, KPI,
+ * grafico a barre del maturato mensile e tabella agenti con stati.
+ */
+const agenti = [
+  {
+    nome: 'Marco Esposito',
+    zona: 'Campania',
+    contratti: 42,
+    maturato: '€ 8.640',
+    aliquota: '12%',
+    stato: 'Maturato',
+  },
+  {
+    nome: 'Giulia Ferraro',
+    zona: 'Lombardia',
+    contratti: 38,
+    maturato: '€ 7.215',
+    aliquota: '11%',
+    stato: 'Maturato',
+  },
+  {
+    nome: 'Andrea Colombo',
+    zona: 'Veneto',
+    contratti: 29,
+    maturato: '€ 5.480',
+    aliquota: '10%',
+    stato: 'In verifica',
+  },
+  {
+    nome: 'Sara Romano',
+    zona: 'Lazio',
+    contratti: 31,
+    maturato: '€ 6.090',
+    aliquota: '11%',
+    stato: 'Maturato',
+  },
+  {
+    nome: 'Luca Greco',
+    zona: 'Sicilia',
+    contratti: 18,
+    maturato: '− € 740',
+    aliquota: '9%',
+    stato: 'Stornato',
+  },
+];
+
+const mesi = [
+  { label: 'Gen', val: 52 },
+  { label: 'Feb', val: 61 },
+  { label: 'Mar', val: 58 },
+  { label: 'Apr', val: 72 },
+  { label: 'Mag', val: 67 },
+  { label: 'Giu', val: 88 },
+];
+
+const statoClassi: Record<string, string> = {
+  Maturato: 'bg-state-okbg text-state-ok',
+  'In verifica': 'bg-state-warnbg text-state-warn',
+  Stornato: 'bg-state-badbg text-state-bad',
+};
+
+const iniziali = (nome: string) =>
+  nome
+    .split(' ')
+    .map((p) => p[0])
+    .join('');
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-ink-200 bg-white text-left shadow-mockup"
+  role="img"
+  aria-label="Schermata della dashboard Spark: tabella provvigioni per agente con stati Maturato, In verifica e Stornato, grafico del maturato mensile e piano provvigionale attivo"
+>
+  <!-- Barra del browser -->
+  <div class="flex items-center gap-2 border-b border-ink-100 bg-ink-50 px-4 py-2.5">
+    <span class="h-2.5 w-2.5 rounded-full bg-ink-200"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-ink-200"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-ink-200"></span>
+    <span
+      class="ml-3 hidden rounded-md bg-white px-3 py-1 text-[11px] text-ink-400 ring-1 ring-ink-200 sm:block"
+      >app.sparkincentive.it/dashboard</span
+    >
+  </div>
+
+  <div class="flex">
+    <!-- Sidebar: piano provvigionale -->
+    <aside class="hidden w-56 shrink-0 border-r border-ink-100 bg-ink-50/60 p-4 lg:block">
+      <p class="text-[11px] font-semibold uppercase tracking-wide text-ink-400">
+        Piano provvigionale
+      </p>
+      <div class="mt-3 rounded-xl border border-ink-200 bg-white p-3">
+        <p class="text-xs font-semibold text-ink-900">Rete Agenti 2026</p>
+        <p class="mt-0.5 text-[11px] text-ink-400">Attivo · 86 agenti</p>
+        <div class="mt-3 space-y-2 text-[11px]">
+          <div class="flex justify-between">
+            <span class="text-ink-500">Base</span>
+            <span class="font-semibold text-ink-800">8% sul venduto</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">Soglia €50k</span>
+            <span class="font-semibold text-ink-800">+2%</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">Acceleratore</span>
+            <span class="font-semibold text-ink-800">×1,5 oltre 120%</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-ink-500">Clawback</span>
+            <span class="font-semibold text-ink-800">12 mesi</span>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 space-y-1 text-xs text-ink-500">
+        <p class="rounded-lg bg-primary-600/10 px-3 py-2 font-semibold text-primary-700">
+          Dashboard
+        </p>
+        <p class="px-3 py-2">Agenti</p>
+        <p class="px-3 py-2">Piani</p>
+        <p class="px-3 py-2">Storni</p>
+        <p class="px-3 py-2">Export payroll</p>
+      </div>
+    </aside>
+
+    <!-- Contenuto principale -->
+    <div class="min-w-0 flex-1 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="text-sm font-bold text-ink-900">Provvigioni · Giugno 2026</p>
+          <p class="text-[11px] text-ink-400">Ultimo ricalcolo: oggi alle 07:30</p>
+        </div>
+        <span
+          class="rounded-lg bg-primary-600 px-3 py-1.5 text-[11px] font-semibold text-white"
+          >Approva ciclo</span
+        >
+      </div>
+
+      <!-- KPI -->
+      <div class="mt-4 grid grid-cols-3 gap-3">
+        <div class="rounded-xl border border-ink-100 bg-ink-50/50 p-3">
+          <p class="text-[10px] font-medium uppercase tracking-wide text-ink-400">
+            Maturato totale
+          </p>
+          <p class="mt-1 text-sm font-bold text-ink-900 sm:text-base">€ 142.380</p>
+          <p class="text-[10px] font-semibold text-state-ok">+12% vs maggio</p>
+        </div>
+        <div class="rounded-xl border border-ink-100 bg-ink-50/50 p-3">
+          <p class="text-[10px] font-medium uppercase tracking-wide text-ink-400">
+            In verifica
+          </p>
+          <p class="mt-1 text-sm font-bold text-ink-900 sm:text-base">€ 9.210</p>
+          <p class="text-[10px] text-ink-400">14 contratti</p>
+        </div>
+        <div class="rounded-xl border border-ink-100 bg-ink-50/50 p-3">
+          <p class="text-[10px] font-medium uppercase tracking-wide text-ink-400">Storni</p>
+          <p class="mt-1 text-sm font-bold text-state-bad sm:text-base">− € 3.120</p>
+          <p class="text-[10px] text-ink-400">7 recessi</p>
+        </div>
+      </div>
+
+      <!-- Grafico a barre -->
+      <div class="mt-4 rounded-xl border border-ink-100 p-3">
+        <p class="text-[11px] font-semibold text-ink-700">Maturato mensile (€k)</p>
+        <div class="mt-3 flex h-24 items-end gap-2 sm:gap-3" aria-hidden="true">
+          {
+            mesi.map((m, i) => (
+              <div class="flex flex-1 flex-col items-center gap-1.5">
+                <div
+                  class:list={[
+                    'w-full rounded-t-md',
+                    i === mesi.length - 1 ? 'bg-primary-600' : 'bg-primary-200',
+                  ]}
+                  style={`height: ${m.val}%`}
+                />
+                <span class="text-[10px] text-ink-400">{m.label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Tabella agenti -->
+      <div class="mt-4 overflow-hidden rounded-xl border border-ink-100">
+        <table class="w-full text-left text-[11px] sm:text-xs">
+          <thead>
+            <tr class="border-b border-ink-100 bg-ink-50/70 text-[10px] uppercase tracking-wide text-ink-400">
+              <th class="px-3 py-2 font-medium">Agente</th>
+              <th class="hidden px-3 py-2 font-medium md:table-cell">Contratti</th>
+              <th class="hidden px-3 py-2 font-medium sm:table-cell">Aliquota</th>
+              <th class="px-3 py-2 font-medium">Maturato</th>
+              <th class="px-3 py-2 font-medium">Stato</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ink-100">
+            {
+              agenti.map((a) => (
+                <tr class="bg-white">
+                  <td class="px-3 py-2">
+                    <div class="flex items-center gap-2">
+                      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-100 text-[9px] font-bold text-primary-700">
+                        {iniziali(a.nome)}
+                      </span>
+                      <div class="min-w-0">
+                        <p class="truncate font-semibold text-ink-800">{a.nome}</p>
+                        <p class="text-[10px] text-ink-400">{a.zona}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="hidden px-3 py-2 text-ink-600 md:table-cell">{a.contratti}</td>
+                  <td class="hidden px-3 py-2 text-ink-600 sm:table-cell">{a.aliquota}</td>
+                  <td
+                    class:list={[
+                      'px-3 py-2 font-semibold',
+                      a.stato === 'Stornato' ? 'text-state-bad' : 'text-ink-900',
+                    ]}
+                  >
+                    {a.maturato}
+                  </td>
+                  <td class="px-3 py-2">
+                    <span
+                      class:list={[
+                        'inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                        statoClassi[a.stato],
+                      ]}
+                    >
+                      {a.stato}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

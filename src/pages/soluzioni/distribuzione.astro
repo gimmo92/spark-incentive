@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SolutionTemplate from '../../components/SolutionTemplate.astro';
+import VerticalMockup from '../../components/mockups/VerticalMockup.astro';
+---
+
+<BaseLayout
+  title="Software provvigioni per distribuzione e agenti di commercio — Spark"
+  description="Provvigioni su venduto e incassato, premi a target, Enasarco e gestione resi per agenti di commercio plurimandatari e monomandatari. Scopri Spark con una demo."
+  path="/soluzioni/distribuzione"
+>
+  <SolutionTemplate
+    eyebrow="Per distribuzione e agenti di commercio"
+    heroTitle="Provvigioni degli agenti sul territorio, calcolate come da mandato"
+    heroSubtitle="Listini diversi, sconti che erodono la provvigione, premi a target e provvigioni sull'incassato: Spark applica il mandato di ogni agente, ordine per ordine."
+    painsTitle="I tre punti dove il calcolo manuale si rompe"
+    pains={[
+      {
+        titolo: 'Provvigioni legate a sconto e listino',
+        testo:
+          'L\'agente che scende sotto il listino si gioca parte della provvigione, ma ogni capo area applica eccezioni. Ricostruire a fine mese chi ha venduto a quale prezzo è un incubo.',
+      },
+      {
+        titolo: 'Maturazione sull\'incassato',
+        testo:
+          'La provvigione matura quando il cliente paga, non quando ordina. Con pagamenti a 60-90 giorni e insoluti, tracciare il maturato reale in Excel è praticamente impossibile.',
+      },
+      {
+        titolo: 'Premi, target e resi',
+        testo:
+          'Premi annuali a scaglioni, target trimestrali per linea di prodotto, resi e note di credito che riprendono provvigioni già conteggiate: ogni voce è un foglio in più che può rompersi.',
+      },
+    ]}
+    mockupTitle="Ogni agente vede ordini, incassi e maturato del suo portafoglio"
+    mockupText="Spark collega ordini, fatture e incassi: la provvigione matura secondo il mandato — sul fatturato o sull'incassato — e l'agente vede in tempo reale quanto ha maturato e cosa è ancora in attesa di pagamento."
+    capabilities={[
+      {
+        titolo: 'Provvigioni per listino e sconto',
+        testo:
+          'Aliquote variabili per famiglia di prodotto, cliente e fascia di sconto applicato: chi difende il margine guadagna di più, automaticamente.',
+      },
+      {
+        titolo: 'Maturazione su incassato',
+        testo:
+          'La provvigione si consolida quando la fattura viene pagata. Insoluti e ritardi sono visibili a agente e amministrazione, senza riconciliazioni manuali.',
+      },
+      {
+        titolo: 'Premi e target di periodo',
+        testo:
+          'Premi annuali a scaglioni, target per linea prodotto o area, con avanzamento visibile all\'agente durante tutto l\'anno.',
+      },
+      {
+        titolo: 'Resi e note di credito',
+        testo:
+          'Ogni reso o nota di credito riprende la quota di provvigione corrispondente sul ciclo successivo, con riferimento al documento di origine.',
+      },
+      {
+        titolo: 'Base imponibile Enasarco',
+        testo:
+          'Il riepilogo trimestrale delle provvigioni liquidate per agente è già pronto per i versamenti Enasarco e per il commercialista.',
+      },
+      {
+        titolo: 'Multi-mandato e zone',
+        testo:
+          'Gestisci agenti monomandatari e plurimandatari, zone in esclusiva e sovrapposizioni, con regole di attribuzione ordini configurabili.',
+      },
+    ]}
+    ctaTitle="Il mandato dei tuoi agenti, configurato in Spark."
+    ctaSubtitle="In demo replichiamo il tuo schema provvigionale reale: aliquote, premi e maturazione sull'incassato."
+  >
+    <VerticalMockup
+      titolo="Portafoglio · Agente Sara Romano"
+      sottotitolo="Zona Lazio · Giugno 2026"
+      totale="€ 6.090"
+      righe={[
+        {
+          label: 'Ordine n. 2026-1184 · Ferramenta Bruni',
+          sub: 'Fattura incassata · aliquota 11%',
+          importo: '€ 462,00',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Ordine n. 2026-1192 · Edil Riva S.r.l.',
+          sub: 'Sconto extra 8% · aliquota ridotta 9%',
+          importo: '€ 318,60',
+          stato: 'Maturato',
+        },
+        {
+          label: 'Premio target Q2 · Linea utensili',
+          sub: 'Avanzamento 94% · stima a chiusura',
+          importo: '€ 850,00',
+          stato: 'In verifica',
+        },
+        {
+          label: 'Reso parziale · DDT 2026-0871',
+          sub: 'Nota di credito n. 114 · Colorificio Prati',
+          importo: '− € 96,80',
+          stato: 'Stornato',
+        },
+        {
+          label: 'Ordine n. 2026-1201 · GammaCasa',
+          sub: 'Fattura a 60 gg · in attesa incasso',
+          importo: '€ 540,00',
+          stato: 'In verifica',
+        },
+      ]}
+      ariaLabel="Schermata Spark per la distribuzione: portafoglio di un agente di commercio con provvigioni su incassato, premi a target e resi stornati"
+    />
+  </SolutionTemplate>
+</BaseLayout>

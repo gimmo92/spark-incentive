@@ -1,0 +1,92 @@
+---
+/** Mini-mockup: vista agente con maturato in tempo reale. */
+const movimenti = [
+  {
+    cliente: 'Polizza RC Auto · F. Bianchi',
+    data: '9 giu',
+    importo: '+ € 96,00',
+    tipo: 'ok',
+  },
+  {
+    cliente: 'Multirischi casa · Cond. Aurora',
+    data: '7 giu',
+    importo: '+ € 184,50',
+    tipo: 'ok',
+  },
+  {
+    cliente: 'Recesso TCM · M. Rinaldi',
+    data: '4 giu',
+    importo: '− € 62,00',
+    tipo: 'storno',
+  },
+  {
+    cliente: 'Vita ramo I · G. Moretti',
+    data: '2 giu',
+    importo: '+ € 310,00',
+    tipo: 'ok',
+  },
+];
+---
+
+<div
+  class="overflow-hidden rounded-2xl border border-ink-200 bg-white text-left shadow-mockup"
+  role="img"
+  aria-label="Schermata del portale agente Spark: maturato personale in tempo reale, avanzamento verso il target e dettaglio dei movimenti per contratto"
+>
+  <div class="border-b border-ink-100 bg-ink-50 px-4 py-3">
+    <div class="flex items-center gap-3">
+      <span
+        class="flex h-9 w-9 items-center justify-center rounded-full bg-primary-100 text-xs font-bold text-primary-700"
+        >ME</span
+      >
+      <div>
+        <p class="text-xs font-bold text-ink-900">Marco Esposito</p>
+        <p class="text-[10px] text-ink-400">Agente · Zona Campania</p>
+      </div>
+    </div>
+  </div>
+  <div class="p-4 sm:p-5">
+    <div class="rounded-2xl bg-ink-900 p-4 text-white">
+      <p class="text-[10px] font-medium uppercase tracking-wide text-ink-400">
+        Maturato giugno
+      </p>
+      <p class="mt-1 text-2xl font-bold tracking-tight">€ 8.640,00</p>
+      <div class="mt-3">
+        <div class="flex justify-between text-[10px] text-ink-300">
+          <span>Target mensile: € 10.000</span>
+          <span class="font-semibold text-white">86%</span>
+        </div>
+        <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+          <div class="h-full w-[86%] rounded-full bg-primary-400"></div>
+        </div>
+      </div>
+      <p class="mt-2.5 text-[10px] text-ink-300">
+        A € 1.360 dall'acceleratore <span class="font-semibold text-primary-300">×1,5</span>
+      </p>
+    </div>
+
+    <p class="mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-400">
+      Ultimi movimenti
+    </p>
+    <ul class="mt-2 divide-y divide-ink-100" role="list">
+      {
+        movimenti.map((m) => (
+          <li class="flex items-center justify-between gap-3 py-2.5">
+            <div class="min-w-0">
+              <p class="truncate text-xs font-medium text-ink-800">{m.cliente}</p>
+              <p class="text-[10px] text-ink-400">{m.data}</p>
+            </div>
+            <span
+              class:list={[
+                'shrink-0 text-xs font-bold',
+                m.tipo === 'storno' ? 'text-state-bad' : 'text-state-ok',
+              ]}
+            >
+              {m.importo}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const articoli = [
+  {
+    categoria: 'Guida',
+    titolo: 'Come strutturare un piano provvigionale che la rete capisce (e l\'azienda sostiene)',
+    estratto:
+      'Aliquote base, soglie, acceleratori e tetti: i criteri per disegnare un piano provvigionale equilibrato, con esempi numerici presi da reti agenti italiane e gli errori più comuni da evitare.',
+    tempo: '12 min di lettura',
+  },
+  {
+    categoria: 'Approfondimento',
+    titolo: 'Storni e clawback: come gestirli senza perdere soldi né agenti',
+    estratto:
+      'Recessi, mancati incassi e annulli erodono le provvigioni già pagate. Le finestre temporali giuste, le percentuali di ripresa sostenibili e come comunicare gli storni alla rete senza creare conflitto.',
+    tempo: '9 min di lettura',
+  },
+  {
+    categoria: 'Confronto',
+    titolo: 'Excel per le provvigioni: quando va bene e quando inizia a costarti caro',
+    estratto:
+      'Sotto i 15 agenti Excel può bastare. Oltre, ogni ciclo manuale ha un costo nascosto: errori, contestazioni e ore di back office. I segnali concreti che è il momento di cambiare strumento.',
+    tempo: '7 min di lettura',
+  },
+];
+---
+
+<BaseLayout
+  title="Risorse — Guide sulla gestione delle provvigioni di vendita | Spark"
+  description="Guide pratiche su piani provvigionali, storni e clawback, incentivazione della rete vendita e alternative a Excel per il calcolo delle provvigioni."
+  path="/risorse"
+>
+  <section class="relative overflow-hidden pb-4 pt-16 sm:pt-24">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] bg-gradient-to-b from-primary-50/80 via-white to-white"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto max-w-container px-4 text-center sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary-600" data-reveal>
+        Risorse
+      </p>
+      <h1
+        class="mx-auto mt-3 max-w-3xl text-balance text-4xl font-bold tracking-tight text-ink-900 sm:text-display"
+        data-reveal
+      >
+        Provvigioni fatte bene, spiegate bene
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-600" data-reveal>
+        Guide pratiche per chi disegna piani provvigionali e gestisce reti di vendita. Scritte da
+        chi lo fa ogni giorno, senza fuffa.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16" aria-label="Articoli e guide">
+    <div class="mx-auto grid max-w-container gap-6 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
+      {
+        articoli.map((articolo) => (
+          <article
+            class="group flex h-full flex-col rounded-3xl border border-ink-200 bg-white p-8 shadow-card transition hover:-translate-y-1 hover:shadow-card-hover"
+            data-reveal
+          >
+            <span class="inline-flex w-fit rounded-full bg-primary-50 px-3 py-1 text-xs font-semibold text-primary-700">
+              {articolo.categoria}
+            </span>
+            <h2 class="mt-4 text-lg font-semibold leading-snug text-ink-900 transition group-hover:text-primary-700">
+              {articolo.titolo}
+            </h2>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-ink-600">{articolo.estratto}</p>
+            <div class="mt-6 flex items-center justify-between border-t border-ink-100 pt-4">
+              <span class="text-xs text-ink-400">{articolo.tempo}</span>
+              <span class="inline-flex items-center gap-1 text-sm font-semibold text-primary-600">
+                In arrivo
+                <svg
+                  class="h-4 w-4 transition group-hover:translate-x-0.5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="mt-10 text-center text-sm text-ink-500" data-reveal>
+      Stiamo pubblicando le prime guide. Intanto, se hai una domanda specifica sul tuo piano
+      provvigionale, <a href="/richiedi-demo" class="font-semibold text-primary-600 hover:text-primary-700">scrivici</a>.
+    </p>
+  </section>
+
+  <CTASection />
+</BaseLayout>

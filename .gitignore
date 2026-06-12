@@ -1,0 +1,15 @@
+# Dipendenze
+node_modules/
+
+# Output di build
+dist/
+.vercel/
+.astro/
+
+# Ambiente
+.env
+.env.*
+
+# Sistema e editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingCard from '../components/PricingCard.astro';
+import FAQ from '../components/FAQ.astro';
+import CTASection from '../components/CTASection.astro';
+
+const faqItems = [
+  {
+    q: 'Il prezzo dipende dal numero di agenti?',
+    a: 'Sì, il canone è dimensionato sul numero di posizioni in rete (agenti, dealer o punti vendita) e sulla complessità dei piani provvigionali. In demo ti diamo un preventivo preciso, senza sorprese a consuntivo.',
+  },
+  {
+    q: 'Il setup è incluso?',
+    a: 'Start e Growth includono l\'onboarding standard: import dello storico, configurazione del piano attuale e doppio ciclo di validazione in parallelo al vostro Excel. Per Enterprise definiamo un piano di attivazione dedicato.',
+  },
+  {
+    q: 'C\'è un vincolo contrattuale?',
+    a: 'Il contratto è annuale con rinnovo automatico e disdetta a 60 giorni. Nessun costo di uscita: i tuoi dati restano tuoi e te li esportiamo in formato aperto.',
+  },
+  {
+    q: 'Posso cambiare piano in corso d\'anno?',
+    a: 'Sì, puoi passare a un piano superiore in qualsiasi momento; il canone viene ricalcolato pro-rata. Il passaggio a un piano inferiore avviene al rinnovo.',
+  },
+  {
+    q: 'Perché non posso comprare online?',
+    a: 'Perché ogni rete vendita è diversa. Prima di attivarti vogliamo essere certi che Spark copra il tuo piano provvigionale al 100%: per questo partiamo sempre da una demo sui tuoi dati, non da una carta di credito.',
+  },
+];
+---
+
+<BaseLayout
+  title="Prezzi — Software gestione provvigioni Spark"
+  description="Piani Start, Growth ed Enterprise per il calcolo delle provvigioni della rete vendita. Da 490 €/mese con setup incluso. Richiedi una demo e un preventivo su misura."
+  path="/prezzi"
+>
+  <section class="relative overflow-hidden pb-4 pt-16 sm:pt-24">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[28rem] bg-gradient-to-b from-primary-50/80 via-white to-white"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto max-w-container px-4 text-center sm:px-6 lg:px-8">
+      <p class="text-sm font-semibold uppercase tracking-wide text-primary-600" data-reveal>
+        Prezzi
+      </p>
+      <h1
+        class="mx-auto mt-3 max-w-3xl text-balance text-4xl font-bold tracking-tight text-ink-900 sm:text-display"
+        data-reveal
+      >
+        Un prezzo chiaro. Come i tuoi conteggi.
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-600" data-reveal>
+        Canone annuale dimensionato sulla tua rete, setup incluso, nessun costo nascosto. E
+        sempre meno di quanto ti costa un errore di conteggio.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-14 sm:py-16" aria-label="Piani e prezzi">
+    <div class="mx-auto grid max-w-container gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:gap-8 lg:px-8" data-reveal>
+      <PricingCard
+        name="Start"
+        price="da 490 €"
+        priceNote="/mese, fatturazione annuale"
+        description="Per reti fino a 50 agenti con un piano provvigionale singolo."
+        features={[
+          'Fino a 50 posizioni in rete',
+          '1 piano provvigionale attivo',
+          'Import da CSV ed Excel',
+          'Portale agente con maturato in tempo reale',
+          'Storni e clawback automatici',
+          'Export payroll standard',
+          'Onboarding e setup inclusi',
+        ]}
+      />
+      <PricingCard
+        name="Growth"
+        price="da 990 €"
+        priceNote="/mese, fatturazione annuale"
+        description="Per reti in crescita con gerarchie, gare e più piani in parallelo."
+        highlighted
+        features={[
+          'Fino a 250 posizioni in rete',
+          'Piani provvigionali illimitati e versionati',
+          'Gerarchie multilivello e override',
+          'Gare, rappel e premi a target',
+          'Simulazione piani su dati reali',
+          'Integrazione API con il gestionale',
+          'Flusso di approvazione multi-livello',
+          'Supporto prioritario',
+        ]}
+      />
+      <PricingCard
+        name="Enterprise"
+        price="Su misura"
+        description="Per grandi reti, masterdealer e gruppi con esigenze dedicate."
+        ctaLabel="Parla con noi"
+        features={[
+          'Posizioni illimitate, multi-società',
+          'Tracciati di export personalizzati',
+          'SSO e provisioning utenze',
+          'Ambiente di test dedicato',
+          'SLA contrattuali e audit avanzato',
+          'Customer success manager dedicato',
+        ]}
+      />
+    </div>
+    <p class="mt-10 text-center text-sm text-ink-500" data-reveal>
+      Tutti i piani includono dati su server UE, conformità GDPR e aggiornamenti continui.
+    </p>
+  </section>
+
+  <div class="border-t border-ink-100 bg-ink-50/40">
+    <FAQ
+      items={faqItems}
+      title="Domande sui prezzi"
+      subtitle="Le risposte che servono per portare il preventivo in direzione."
+    />
+  </div>
+
+  <CTASection
+    title="Un preventivo preciso in 30 minuti."
+    subtitle="Dicci quanti agenti hai e come funziona il tuo piano: usciamo dalla call con un numero."
+  />
+</BaseLayout>
